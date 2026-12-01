@@ -1,0 +1,49 @@
+in BFS : (QUEUE is used) in both the cases same graph is used except in first case 1 is used as level 0 and in second case 6 as level 0. Here though the start node change the funda is same next(below/above) to node is next level
+
+BFS Level-Wise Traversal (Starting from Node 1 -> Level 0)
+=========================================================
+
+Level 0:              (1)
+                      / \
+                     /   \
+Level 1:           (2)   (6)
+                   /       \
+Level 2:         (5)       (7)   (8)
+                            |     |
+Level 3:                   (3)   (4)
+
+Traversal Order by Level:
+Level 0 -> 1
+Level 1 -> 2, 6
+Level 2 -> 5, 7, 8
+Level 3 -> 3, 4
+
+Combined BFS Order: 1 -> 2 -> 6 -> 5 -> 7 -> 8 -> 3 -> 4
+
+
+BFS Level-Wise Traversal (Starting from Node 6)
+===============================================
+
+Level 0: (6)
+           |
+          / \
+         /   \
+Level 1: (1)   (7)   (8)   (2)
+               / \           \
+Level 2:     (3) (4)         (5)
+
+Traversal Order by Level:
+Level 0 -> 6
+Level 1 -> 1, 7, 8, 2
+Level 2 -> 3, 4, 5
+
+Combined BFS Order: 6 -> 1 -> 7 -> 8 -> 2 -> 3 -> 4 -> 5
+
+
+STEPS:
+1) Select start node
+2) initialize a queue and visited array
+3) input start node in queue and mark as visited
+4) remove an element in queue FIFO
+5) while removing add adjacent nodes to queue(which are not visited)
+6) loop this until all elements are repeated or there are no elements in queue
